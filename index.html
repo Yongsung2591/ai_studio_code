@@ -3,18 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>달콤쿠키 — 수제 쿠키 아틀리에</title>
-    <meta
-      name="description"
-      content="매일 아침 100% 프랑스산 발효버터와 엄선된 재료로 정성껏 구워내는 수제 쿠키 전문점 달콤쿠키입니다."
-    />
-    <meta property="og:title" content="달콤쿠키 — 수제 쿠키 아틀리에" />
-    <meta
-      property="og:description"
-      content="매일 아침 100% 프랑스산 발효버터와 엄선된 재료로 정성껏 구워내는 수제 쿠키 전문점 달콤쿠키입니다."
-    />
+    <title>달콤 쿠키</title>
+    <meta name="description" content="당일 구운 쿠키를 배송합니다." />
+
+    <!-- Open Graph (카카오톡, 페이스북, 네이버 블로그 등 SNS 미리보기) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="달콤 쿠키" />
+    <meta property="og:title" content="달콤 쿠키" />
+    <meta property="og:description" content="당일 구운 쿠키를 배송합니다." />
+    <!-- TODO: 대표 이미지 URL을 입력하세요 (권장 크기: 1200x630px, 절대 경로 https://...) -->
+    <meta property="og:image" content="" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="달콤 쿠키" />
+    <meta name="twitter:description" content="당일 구운 쿠키를 배송합니다." />
+    <!-- TODO: 대표 이미지 URL을 입력하세요 -->
+    <meta name="twitter:image" content="" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "달콤 쿠키",
+        "description": "당일 구운 쿠키를 배송합니다.",
+        "telephone": "02-3456-7890",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "연남로 12길 24, 1층",
+          "addressLocality": "마포구",
+          "addressRegion": "서울특별시",
+          "addressCountry": "KR"
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -113,7 +138,7 @@
         font-variant-numeric: tabular-nums;
       }
 
-      /* Top Bar */
+      /* Top Bar (Strict 3-zone contract) */
       .site-header {
         position: sticky;
         top: 0;
@@ -1409,6 +1434,7 @@
           }
         }
 
+        // Bind quantity steppers and order links on each card
         cards.forEach(function (card) {
           const id = card.getAttribute('data-cookie-id');
           const qtyEl = card.querySelector('[data-qty]');
@@ -1445,6 +1471,7 @@
           }
         });
 
+        // Copy order text helper
         if (copyOrderBtn) {
           copyOrderBtn.addEventListener('click', function () {
             const summary = buildOrderSummary();
@@ -1468,6 +1495,7 @@
           });
         }
 
+        // Mobile drawer toggle
         if (mobileMenuBtn && mobileDrawer) {
           mobileMenuBtn.addEventListener('click', function () {
             const isOpen = mobileDrawer.classList.toggle('open');
